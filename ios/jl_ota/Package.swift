@@ -39,7 +39,6 @@ let package = Package(
         "Classes/BleManager/JLBleManager.swift",
         "Classes/BleManager/SingleDataSender.swift",
         "Classes/BlePlugin.swift",
-        "Classes/Constant/DeviceTypeConstants.swift",
         "Classes/Constant/EventChannelConstants.swift",
         "Classes/Constant/MethodChannelConstants.swift",
         "Classes/CustomCmd/CustomCmdManager.swift",
@@ -49,7 +48,6 @@ let package = Package(
         "Classes/Ota/OtaManager.swift",
         "Classes/SDKBleManager/JL_RunSDK.swift",
         "Classes/Settings/SettingsManager.swift",
-        "Classes/Tools/LanguageManager.swift",
         "Classes/Tools/ToolsHelper.swift",
       ],
       resources: [
