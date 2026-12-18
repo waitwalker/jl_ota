@@ -71,3 +71,7 @@ Pods/
 
 # FVM
 .fvm/
+
+# Local docs
+/docs/
+/doc/
