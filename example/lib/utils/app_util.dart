@@ -1,10 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:jl_ota_example/channel/example_method.dart';
-
-import 'package:jl_ota/constant/constants.dart';
 
 /// Application Utility Class
 ///
@@ -68,19 +65,6 @@ class AppUtil {
     } finally {
       httpClient?.close();
     }
-  }
-
-  /// Checks if the device is running Android 13 (API level 33) or higher
-  ///
-  /// Returns a Future that completes with:
-  /// - `true` if the device is Android and SDK version is 33+
-  /// - `false` if the device is not Android or SDK version is below 33
-  static Future<bool> isAndroid13OrHigher() async {
-    if (AppUtil.isAndroid) {
-      final deviceInfo = await DeviceInfoPlugin().androidInfo;
-      return deviceInfo.version.sdkInt >= AppConstants.TIRAMISU;
-    }
-    return false;
   }
 
   /// Asynchronously picks a file using the [ExampleMethod.pickFile] method.

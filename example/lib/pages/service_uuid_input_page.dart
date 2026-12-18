@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:jl_ota_example/dialog/generic_confirm_dialog.dart';
+
 import '../l10n/app_localizations.dart';
 
 /// Service UUID input page
@@ -247,10 +248,7 @@ class _ParseResult {
   final List<String>? _invalidUUIDs;
   final bool _isEmpty;
 
-  _ParseResult._({List<String>? uuids, List<String>? invalidUUIDs, bool isEmpty = false})
-    : _uuids = uuids,
-      _invalidUUIDs = invalidUUIDs,
-      _isEmpty = isEmpty;
+  _ParseResult._({this._uuids, this._invalidUUIDs, this._isEmpty = false});
 
   /// Create success result with valid UUIDs
   factory _ParseResult.success(List<String> uuids) {

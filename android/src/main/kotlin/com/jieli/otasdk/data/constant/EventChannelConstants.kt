@@ -73,8 +73,11 @@ object EventChannelConstants {
     /** 提示或错误文本消息键名 */
     const val KEY_MESSAGE = "message"
 
-    /** 蓝牙设备类型描述键名（如经典蓝牙、BLE、双模） */
+    /** 蓝牙设备类型稳定标识（Android 为 unknown/classic/ble/dual，iOS 仍为产品形态原字符串） */
     const val KEY_DEVICE_TYPE = "deviceType"
+
+    /** 设备类型整型枚举码（Android 为 [BtDeviceType.code]，iOS 为 JL_DeviceType.rawValue） */
+    const val KEY_DEVICE_TYPE_CODE = "deviceTypeCode"
 
     /** 设备显示名称键名 */
     const val KEY_NAME = "name"
@@ -112,4 +115,7 @@ object EventChannelConstants {
 
     /** 未找到有效的 OTA 固件文件提示 */
     const val MSG_NO_OTA_FILE = "No found ota file"
+
+    /** OTA 升级已取消 */
+    const val MSG_OTA_CANCELLED = "OTA cancelled"
 }

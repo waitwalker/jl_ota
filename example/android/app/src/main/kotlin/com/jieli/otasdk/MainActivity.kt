@@ -1,11 +1,9 @@
 package com.jieli.otasdk
 
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.database.Cursor
 import android.net.Uri
 import android.provider.OpenableColumns
-import androidx.core.content.ContextCompat
 import com.jieli.otasdk.home.MainViewModel
 import com.jieli.otasdk.model.connect.ConnectViewModel
 import com.jieli.otasdk.tool.config.ConfigHelper
@@ -26,7 +24,6 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val PICK_FILE_REQUEST_CODE = 1001
-        private const val PERMISSION_REQUEST_CODE = 1002
 
         private const val INTENT_ACTION_GET_CONTENT = Intent.ACTION_GET_CONTENT
         private const val MIME_TYPE_OCTET_STREAM = "application/*"
@@ -44,51 +41,7 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private var isSkipDestroyViewModel: Boolean = false
     private var exampleChannel: ExampleChannelHandler? = null
-
-    private var permissionCallback: ((Boolean) -> Unit)? = null
-    private var pendingPermissions: Array<String>? = null
-
-    /**
-     * Request missing permissions
-     */
-    fun requestMissingPermissions(permissions: Array<String>, callback: (Boolean) -> Unit) {
-        // Check if all permissions are already granted
-        if (hasAllPermissions(permissions)) {
-            callback(true)
-            return
-        }
-
-        permissionCallback = callback
-        pendingPermissions = permissions
-        requestPermissions(permissions, PERMISSION_REQUEST_CODE)
-    }
-
-    /**
-     * Check if all requested permissions are already granted
-     */
-    private fun hasAllPermissions(permissions: Array<String>): Boolean {
-        return permissions.all { permission ->
-            ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
-        }
-    }
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
-        if (requestCode == PERMISSION_REQUEST_CODE) {
-            val allGranted = grantResults.isNotEmpty() &&
-                    grantResults.all { it == PackageManager.PERMISSION_GRANTED }
-            permissionCallback?.invoke(allGranted)
-            permissionCallback = null
-            pendingPermissions = null
-        }
-    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -141,14 +94,10 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun cleanupViewModel() {
-        if (!isSkipDestroyViewModel) {
-            MainViewModel.destroyInstance()
-            ConnectViewModel.destroyInstance()
-            ConfigHelper.destroyInstance()
-            LogHelper.destroyInstance()
-        } else {
-            isSkipDestroyViewModel = false
-        }
+        MainViewModel.destroyInstance()
+        ConnectViewModel.destroyInstance()
+        ConfigHelper.destroyInstance()
+        LogHelper.destroyInstance()
     }
 
     private fun handleFilePickResult(resultCode: Int, data: Intent?) {

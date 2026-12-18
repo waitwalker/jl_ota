@@ -6,10 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:jl_ota_example/widgets/toast_utils.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:permission_handler/permission_handler.dart';
+
 import '../l10n/app_localizations.dart';
 import '../utils/app_util.dart';
-import '../utils/permission_util.dart';
 import '../widgets/scan_frame.dart';
 import '../widgets/scan_overlay.dart';
 
@@ -25,7 +24,6 @@ class QrCodePage extends StatefulWidget {
 
 class _QrCodePageState extends State<QrCodePage> with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   MobileScannerController? cameraController;
-  bool _hasGalleryPermission = false;
   bool _isScanning = true;
   bool _isControllerInitialized = false;
   bool _isControllerStarting = false;
@@ -271,28 +269,6 @@ class _QrCodePageState extends State<QrCodePage> with SingleTickerProviderStateM
       _resultCompleter!.complete();
     } catch (e) {
       _resultCompleter!.completeError(e);
-    }
-  }
-
-  Future<void> _requestGalleryPermission(bool isAndroid) async {
-    try {
-      final status = await PermissionUtil.requestGalleryPermission();
-
-      if (mounted) {
-        setState(() {
-          _hasGalleryPermission = status.isGranted;
-        });
-      }
-
-      if (status.isGranted) {
-        _openGallery(isAndroid);
-      } else {
-        if (mounted) {
-          ToastUtils.show(context, AppLocalizations.of(context)!.failPhotosSystemReason);
-        }
-      }
-    } catch (e) {
-      log("Gallery permission error: $e");
     }
   }
 

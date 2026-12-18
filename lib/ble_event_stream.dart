@@ -74,13 +74,15 @@ class BleEventStream {
 
   /// OTA 通信通道连接状态变更事件流
   ///
-  /// 派发 Map 字典包含当前连接状态 [BleEventConstants.KEY_STATE] 以及目标设备类型 [BleEventConstants.KEY_DEVICE_TYPE]。
+  /// 派发 Map 字典包含当前连接状态 [BleEventConstants.KEY_STATE]、设备类型标识 [BleEventConstants.KEY_DEVICE_TYPE]
+  /// 以及整型枚举码 [BleEventConstants.KEY_DEVICE_TYPE_CODE]。
   static Stream<Map<String, dynamic>> get otaConnectionStream {
     return baseStream.where((event) => event is Map && event[BleEventConstants.KEY_TYPE] == BleEventConstants.TYPE_OTA_CONNECTION).map((event) {
       final data = event[BleEventConstants.KEY_VALUE];
       return {
         BleEventConstants.KEY_STATE: data[BleEventConstants.KEY_STATE],
         BleEventConstants.KEY_DEVICE_TYPE: data[BleEventConstants.KEY_DEVICE_TYPE],
+        BleEventConstants.KEY_DEVICE_TYPE_CODE: data[BleEventConstants.KEY_DEVICE_TYPE_CODE],
       };
     });
   }

@@ -7,8 +7,10 @@ import android.os.Handler
 import android.os.Looper
 import android.view.WindowManager
 import androidx.lifecycle.Observer
+import com.jieli.otasdk.data.constant.BtDeviceType
 import com.jieli.otasdk.data.constant.EventChannelConstants
 import com.jieli.otasdk.data.constant.OtaConstant
+import com.jieli.otasdk.data.constant.OtaEndCode
 import com.jieli.otasdk.data.model.ScanResult
 import com.jieli.otasdk.data.model.device.DeviceConnection
 import com.jieli.otasdk.data.model.device.ScanDevice
@@ -17,7 +19,6 @@ import com.jieli.otasdk.data.model.ota.OTAState
 import com.jieli.otasdk.data.model.ota.OTAWorking
 import com.jieli.otasdk.model.ota.OTAViewModel
 import com.jieli.otasdk.util.DeviceUtil
-import com.jieli.jl_bt_ota.constant.ErrorCode
 import com.jieli.jl_bt_ota.constant.JL_Constant
 import com.jieli.jl_bt_ota.util.BluetoothUtil
 import com.jieli.jl_bt_ota.util.CHexConver
@@ -155,13 +156,12 @@ class EventChannelHandler(private val activity: Activity) : EventChannel.StreamH
      * OTA 阶段设备连接状态观察者，向 Flutter 派发 OTA 连接状态与设备类型
      */
     private val otaConnectionObserver = Observer<DeviceConnection> { otaConnection ->
+        val deviceType = DeviceUtil.getBtDeviceType(activity, otaConnection.device)
         sendEvent(
             EventChannelConstants.TYPE_OTA_CONNECTION, mapOf(
                 EventChannelConstants.KEY_STATE to otaConnection.state,
-                EventChannelConstants.KEY_DEVICE_TYPE to DeviceUtil.getBtDeviceTypeString(
-                    activity,
-                    otaConnection.device
-                )
+                EventChannelConstants.KEY_DEVICE_TYPE to (deviceType?.value ?: ""),
+                EventChannelConstants.KEY_DEVICE_TYPE_CODE to (deviceType?.code ?: BtDeviceType.UNKNOWN.code)
             )
         )
     }
@@ -407,13 +407,14 @@ class EventChannelHandler(private val activity: Activity) : EventChannel.StreamH
                 // 清除屏幕常亮
                 setKeepScreenOn(false)
                 val otaEnd = otaState as OTAEnd
-                val isUpgradeSuccess = otaEnd.code == ErrorCode.ERR_NONE
+                val isUpgradeSuccess = otaEnd.code == OtaEndCode.SUCCESS.code
 
                 val otaMsg = when (otaEnd.code) {
-                    ErrorCode.ERR_NONE -> EventChannelConstants.MSG_SUCCESS
-                    ErrorCode.ERR_UNKNOWN -> EventChannelConstants.MSG_UNKNOWN_ERROR
-                    ErrorCode.SUB_ERR_OTA_IN_HANDLE -> EventChannelConstants.MSG_OTA_IN_PROGRESS
-                    ErrorCode.SUB_ERR_DATA_NOT_FOUND -> EventChannelConstants.MSG_NO_OTA_FILE
+                    OtaEndCode.SUCCESS.code -> EventChannelConstants.MSG_SUCCESS
+                    OtaEndCode.CANCELLED.code -> EventChannelConstants.MSG_OTA_CANCELLED
+                    OtaEndCode.UNKNOWN.code -> EventChannelConstants.MSG_UNKNOWN_ERROR
+                    OtaEndCode.OTA_IN_PROGRESS.code -> EventChannelConstants.MSG_OTA_IN_PROGRESS
+                    OtaEndCode.NO_OTA_FILE.code -> EventChannelConstants.MSG_NO_OTA_FILE
 
                     else -> OtaConstant.formatString(
                         "code: %d(0x%X), %s", otaEnd.code, otaEnd.code, otaEnd.message

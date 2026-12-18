@@ -14,18 +14,6 @@ class ToastUtils {
     _showToast(context, message, duration: duration, backgroundColor: backgroundColor, textStyle: textStyle, elevation: elevation);
   }
 
-  /// Shows a long-duration Toast message (3 seconds by default)
-  static void showLong(
-    BuildContext context,
-    String message, {
-    Duration duration = const Duration(seconds: 3),
-    Color backgroundColor = Colors.white,
-    TextStyle textStyle = const TextStyle(color: Colors.black, fontSize: 13),
-    double elevation = 6.0,
-  }) {
-    _showToast(context, message, duration: duration, backgroundColor: backgroundColor, textStyle: textStyle, elevation: elevation);
-  }
-
   /// Internal method to display Toast
   static void _showToast(
     BuildContext context,

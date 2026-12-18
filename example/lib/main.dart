@@ -6,7 +6,9 @@ import 'package:jl_ota_example/utils/data_notifier.dart';
 import 'package:jl_ota_example/pages/welcome_page.dart';
 import 'package:jl_ota_example/utils/global_connection_listener.dart';
 import 'package:provider/provider.dart';
+
 import './extensions/hex_color.dart';
+
 import 'package:jl_ota_example/l10n/app_localizations.dart';
 
 /// Main entry point of the application
@@ -49,7 +51,6 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
       localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
       supportedLocales: AppLocalizations.supportedLocales,
       localeResolutionCallback: (locale, supportedLocales) {

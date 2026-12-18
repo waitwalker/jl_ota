@@ -3,7 +3,7 @@ package com.jieli.otasdk.util
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
 import android.content.Context
-import com.jieli.otasdk.R
+import com.jieli.otasdk.data.constant.BtDeviceType
 import com.jieli.otasdk.data.constant.OtaConstant
 import com.jieli.otasdk.data.model.device.ScanDevice
 
@@ -30,22 +30,33 @@ object DeviceUtil {
     }
 
     /**
-     * 获取蓝牙设备物理类型（经典蓝牙、BLE、双模蓝牙）的本地化描述字符串
+     * 获取蓝牙设备物理类型枚举
+     *
+     * 无设备或没有蓝牙连接权限时返回 null，由调用方决定是否输出空标识。
      *
      * @param context 上下文对象
      * @param device 目标蓝牙物理设备
-     * @return 设备类型描述字符串（如 "BLE 设备"、"经典蓝牙设备" 等）
+     * @return 设备物理类型；无法读取时返回 null
+     */
+    @SuppressLint("MissingPermission")
+    fun getBtDeviceType(context: Context, device: BluetoothDevice?): BtDeviceType? {
+        if (!PermissionUtil.hasBluetoothConnectPermission(context) || device == null) return null
+        return BtDeviceType.fromAndroidType(device.type)
+    }
+
+    /**
+     * 获取蓝牙设备物理类型的稳定标识
+     *
+     * 返回值与语言无关，例如 "classic"、"ble"、"dual"、"unknown"。
+     * 无设备或没有蓝牙连接权限时返回空字符串。
+     *
+     * @param context 上下文对象
+     * @param device 目标蓝牙物理设备
+     * @return 稳定标识，无法读取时返回空字符串
      */
     @SuppressLint("MissingPermission")
     fun getBtDeviceTypeString(context: Context, device: BluetoothDevice?): String {
-        if (!PermissionUtil.hasBluetoothConnectPermission(context) || device == null) return ""
-        return when (device.type) {
-            BluetoothDevice.DEVICE_TYPE_CLASSIC -> context.getString(R.string.classic_device_type)
-            BluetoothDevice.DEVICE_TYPE_LE -> context.getString(R.string.ble_device_type)
-            BluetoothDevice.DEVICE_TYPE_DUAL -> context.getString(R.string.dual_mode)
-            BluetoothDevice.DEVICE_TYPE_UNKNOWN -> context.getString(R.string.unknown_device)
-            else -> ""
-        }
+        return getBtDeviceType(context, device)?.value ?: ""
     }
 
     /**
