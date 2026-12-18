@@ -1,17 +1,13 @@
-import com.android.build.gradle.LibraryExtension
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
 import org.gradle.api.artifacts.ProjectDependency
 import org.gradle.api.artifacts.repositories.FlatDirectoryArtifactRepository
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
-group = "com.jieli.otasdk"
-version = "1.0-SNAPSHOT"
-
-val kotlinVersion = "2.2.20"
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 buildscript {
+    val kotlinVersion = "2.4.0"
+
     repositories {
         google()
         mavenCentral()
@@ -20,10 +16,19 @@ buildscript {
     }
 
     dependencies {
-        classpath("com.android.tools.build:gradle:8.12.1")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.20")
+        classpath("com.android.tools.build:gradle:9.1.0")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
     }
 }
+
+plugins {
+    id("com.android.library")
+}
+
+group = "com.jieli.otasdk"
+version = "1.0-SNAPSHOT"
+
+val kotlinVersion = "2.4.0"
 
 // 本地 AAR 会作为 runtime 依赖传递到依赖本插件的上层插件模块及宿主 application 模块。
 // 仅挂到本模块、application 模块及直接/间接依赖本模块的子工程，避免无关插件也使用 flatDir。
@@ -83,24 +88,21 @@ repositories {
     maven { url = uri("https://jitpack.io") }
 }
 
-apply(plugin = "com.android.library")
-apply(plugin = "kotlin-android")
-
-extensions.configure<LibraryExtension>("android") {
+android {
     namespace = "com.jieli.otasdk"
     compileSdk = 36
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     sourceSets {
         getByName("main") {
-            java.srcDir("src/main/kotlin")
+            java.srcDirs("src/main/kotlin")
         }
         getByName("test") {
-            java.srcDir("src/test/kotlin")
+            java.srcDirs("src/test/kotlin")
         }
     }
 
@@ -145,24 +147,33 @@ extensions.configure<LibraryExtension>("android") {
     }
 }
 
-tasks.withType<KotlinCompile>().configureEach {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_11)
+fun configureKotlin() {
+    extensions.configure(KotlinAndroidProjectExtension::class.java) {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+}
+
+if (extensions.findByName("kotlin") != null) {
+    configureKotlin()
+} else {
+    plugins.withId("org.jetbrains.kotlin.android") {
+        configureKotlin()
     }
 }
 
 dependencies {
-    add("testImplementation", "org.jetbrains.kotlin:kotlin-test-junit5:$kotlinVersion")
-    add("testImplementation", "org.mockito:mockito-core:5.0.0")
-    add("testRuntimeOnly", "org.junit.jupiter:junit-jupiter-engine:5.10.1")
-    add("testRuntimeOnly", "org.junit.platform:junit-platform-launcher:1.10.1")
+    testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:$kotlinVersion")
+    testImplementation("org.mockito:mockito-core:5.0.0")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.1")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.1")
 
-    add("implementation", "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion")
-    add("implementation", ":jl-component-lib_V1.4.0_10400-release@aar")
-    add("implementation", ":jl_bt_ota_V1.11.0_11015-release@aar")
+    implementation(":jl-component-lib_V1.4.0_10400-release@aar")
+    implementation(":jl_bt_ota_V1.11.0_11015-release@aar")
 
-    add("implementation", "androidx.appcompat:appcompat:1.7.1")
-    add("implementation", "androidx.lifecycle:lifecycle-viewmodel-ktx:2.4.0")
-    add("implementation", "androidx.fragment:fragment:1.3.6")
-    add("implementation", "androidx.annotation:annotation:1.3.0")
+    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.4.0")
+    implementation("androidx.fragment:fragment:1.3.6")
+    implementation("androidx.annotation:annotation:1.3.0")
 }
