@@ -6,6 +6,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:jl_ota/ble_method.dart';
+import 'package:jl_ota/model/bt_device_type.dart';
 import 'package:jl_ota_example/channel/example_event.dart';
 import 'package:jl_ota_example/channel/example_method.dart';
 import 'package:jl_ota/constant/ble_event_constants.dart';
@@ -151,7 +152,7 @@ class _UpdatePageState extends State<UpdatePage> {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    '${loc.deviceType}：$_deviceType',
+                    '${loc.deviceType}：${_formatDeviceType(loc, _deviceType)}',
                     style: TextStyle(fontSize: 15, color: HexColor.hexColor("#242424"), fontWeight: FontWeight.bold),
                   ),
                 ],
@@ -428,6 +429,18 @@ class _UpdatePageState extends State<UpdatePage> {
         });
       }
     });
+  }
+
+  /// Android 的设备类型是稳定标识，这里映射成示例工程自己的文案。iOS 继续显示产品形态原字符串。
+  String _formatDeviceType(AppLocalizations loc, String rawType) {
+    if (rawType.isEmpty) return '';
+    if (!AppUtil.isAndroid) return rawType;
+    return switch (BtDeviceType.fromValue(rawType)) {
+      BtDeviceType.classic => loc.classicBluetooth,
+      BtDeviceType.ble => loc.bleDevice,
+      BtDeviceType.dual => loc.dualModeBluetooth,
+      BtDeviceType.unknown => loc.unknownType,
+    };
   }
 
   void _cleanOtaData() {

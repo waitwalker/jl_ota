@@ -81,8 +81,13 @@ class BleEventConstants {
   /// 事件数据字典键名：本地文件绝对路径
   static const String KEY_PATH = 'path';
 
-  /// 事件数据字典键名：蓝牙设备类型（如经典蓝牙/BLE/双模/音箱/耳机等）
+  /// 事件数据字典键名：蓝牙设备类型稳定标识。
+  /// Android 为 unknown/classic/ble/dual。iOS 仍是产品形态原字符串，未就绪时为 unKnow。
   static const String KEY_DEVICE_TYPE = 'deviceType';
+
+  /// 事件数据字典键名：设备类型整型枚举码。
+  /// Android 为 BtDeviceType.code。iOS 为 JL_DeviceType.rawValue，未就绪时为 -999。
+  static const String KEY_DEVICE_TYPE_CODE = 'deviceTypeCode';
 
   /// 事件数据字典键名：布尔值，标识操作是否成功执行
   static const String KEY_SUCCESS = 'success';
@@ -90,8 +95,11 @@ class BleEventConstants {
   /// 事件数据字典键名：错误码或返回结果状态码
   static const String KEY_CODE = 'code';
 
-  /// 事件数据字典键名：错误原因描述或状态提示信息
+  /// 事件数据字典键名：错误原因描述或状态提示信息。OTA 结束时为稳定标识，不是本地化文案。
   static const String KEY_MESSAGE = 'message';
+
+  /// OTA 结束提示标识：升级已取消
+  static const String MSG_OTA_CANCELLED = 'OTA cancelled';
 
   /// 事件数据字典键名：异常或错误标识
   static const String ERROR = 'error';
