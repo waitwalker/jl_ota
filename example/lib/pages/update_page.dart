@@ -65,7 +65,6 @@ class _UpdatePageState extends State<UpdatePage> {
   late OtaConnectionManager _otaConnectionManager;
 
   bool _hasCameraPermission = false;
-  bool _hasGalleryPermission = false;
 
   @override
   void initState() {
@@ -377,7 +376,6 @@ class _UpdatePageState extends State<UpdatePage> {
       final cameraStatus = await Permission.camera.request();
       setState(() {
         _hasCameraPermission = cameraStatus.isGranted;
-        _hasGalleryPermission = true;
       });
     } catch (e) {
       log("Permission error: $e");
