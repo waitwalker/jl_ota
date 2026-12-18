@@ -27,18 +27,18 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.9 # iOS风格的图标
+  cupertino_icons: ^2.0.0 # iOS风格的图标
   flutter_localizations: # Flutter官方提供的本地化支持
     sdk: flutter
   intl: ^0.20.2 # 用于消息格式化和复数处理
-  provider: ^6.1.5+1 # 状态管理库
-  shared_preferences: ^2.5.5 # 用于存储简单的键值对数据
-  logger: ^2.7.0 # 用于日志记录
-  permission_handler: ^12.0.3 # 用于动态权限管理
-  webview_flutter: ^4.14.0 # WebView核心库
-  camera: ^0.12.0+1 # 摄像头的库
-  image_picker: ^1.2.2 # 图片选择的库
-  mobile_scanner: ^7.5.0 # 二维码扫描库
+  provider: ^6.1.6 # 状态管理库
+  shared_preferences: ^2.5.6 # 用于存储简单的键值对数据
+  logger: ^2.8.0 # 用于日志记录
+  permission_handler: ^13.1.1 # 用于动态权限管理
+  webview_flutter: ^4.14.1 # WebView核心库
+  camera: ^0.12.2 # 摄像头的库
+  image_picker: ^1.2.4 # 图片选择的库
+  mobile_scanner: ^7.5.1 # 二维码扫描库
   material_ui: ^1.14.0
   cupertino_ui: ^1.1.8
 
@@ -54,8 +54,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0 # 提供Flutter项目的代码规范检查
-  flutter_gen_runner: ^5.14.1 # 用于生成Flutter项目的资源文件
-  build_runner: ^2.15.0 # 用于运行代码生成工具
+  flutter_gen_runner: ^5.15.1 # 用于生成Flutter项目的资源文件
+  build_runner: ^2.17.2 # 用于运行代码生成工具
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
