@@ -115,18 +115,9 @@ class MethodChannelHandler: NSObject {
     /// 取当前前台界面的 Flutter 控制器，用来在蓝牙未打开时弹出提示。
     /// 只取前台 Scene 的 key window。根控制器外面还有一层时，再从子控制器里找。
     private func foregroundFlutterViewController() -> FlutterViewController? {
-        let rootViewController: UIViewController?
-        if #available(iOS 13.0, *) {
-            let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-            let scene = scenes.first { $0.activationState == .foregroundActive } ?? scenes.first
-            if #available(iOS 15.0, *) {
-                rootViewController = scene?.keyWindow?.rootViewController
-            } else {
-                rootViewController = scene?.windows.first { $0.isKeyWindow }?.rootViewController
-            }
-        } else {
-            rootViewController = UIApplication.shared.keyWindow?.rootViewController
-        }
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        let scene = scenes.first { $0.activationState == .foregroundActive } ?? scenes.first
+        let rootViewController = scene?.keyWindow?.rootViewController
         if let flutterViewController = rootViewController as? FlutterViewController {
             return flutterViewController
         }

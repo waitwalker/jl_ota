@@ -11,7 +11,7 @@ This plugin provides the functionality to perform OTA firmware updates on Jieli 
   s.source           = { :git => 'https://github.com/your_username/your_repo.git', :tag => s.version.to_s } # 添加 git 源
   s.source_files = 'Classes/**/*'
   s.dependency 'Flutter'
-  s.platform = :ios, '12.0'
+  s.platform = :ios, '15.0'
 
   # Flutter.framework does not contain a i386 slice.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }

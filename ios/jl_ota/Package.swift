@@ -14,7 +14,7 @@ let vendorTargets: [Target.Dependency] = [
 let package = Package(
   name: "jl_ota",
   platforms: [
-    .iOS("13.0")
+    .iOS("15.0")
   ],
   products: [
     .library(name: "jl-ota", targets: ["jl_ota"])

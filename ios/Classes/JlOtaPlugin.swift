@@ -14,8 +14,6 @@ import JLLogHelper
 /// Provides methods for scanning OTA files and managing WiFi connections
 /// Integrates with BLE (Bluetooth Low Energy) for device communication
 public class JlOtaPlugin: NSObject, FlutterPlugin {
-    private var blePlugin: BlePlugin?
-    
     public static func register(with registrar: FlutterPluginRegistrar) {
         // Register BLE plugin
         BlePlugin.register(with: registrar)
