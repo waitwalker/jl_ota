@@ -1,13 +1,12 @@
 package com.jieli.otasdk.model.ota
 
 import android.bluetooth.BluetoothDevice
-import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
-import com.jieli.otasdk.R
-import com.jieli.jl_bt_ota.constant.ErrorCode
+import com.jieli.otasdk.data.constant.EventChannelConstants
+import com.jieli.otasdk.data.constant.OtaEndCode
 import com.jieli.jl_bt_ota.constant.StateCode
 import com.jieli.jl_bt_ota.interfaces.BtEventCallback
 import com.jieli.jl_bt_ota.interfaces.IUpgradeCallback
@@ -199,9 +198,7 @@ class OTAViewModel : BluetoothViewModel() {
         }
         otaManager.bluetoothOption.firmwareFilePath = filePath
         otaManager.startOTA(
-            CustomUpdateCallback(
-                getContext(), device, otaManager, this
-            )
+            CustomUpdateCallback(device, otaManager, this)
         )
     }
 
@@ -244,13 +241,11 @@ class OTAViewModel : BluetoothViewModel() {
      *
      * 实现 [IUpgradeCallback] 接口，处理升级过程中的状态迁移、进度更新、重连通知、成功及失败结果。
      *
-     * @property context 上下文对象
      * @property device 升级的目标设备
      * @property otaManager OTA 管理器引用
      * @property viewModel 宿主 [OTAViewModel] 实例
      */
     private class CustomUpdateCallback(
-        val context: Context,
         val device: BluetoothDevice?,
         val otaManager: OTAManager,
         val viewModel: OTAViewModel
@@ -300,7 +295,7 @@ class OTAViewModel : BluetoothViewModel() {
          */
         override fun onStopOTA() {
             viewModel.otaStateMLD.value =
-                OTAEnd(device, ErrorCode.ERR_NONE, context.getString(R.string.ota_complete))
+                OTAEnd(device, OtaEndCode.SUCCESS.code, EventChannelConstants.MSG_SUCCESS)
             val handler = Handler(Looper.getMainLooper())
             handler.postDelayed({
                 // 设备在升级完成后自动重启变回普通地址，延时安全断开残留连接
@@ -318,8 +313,8 @@ class OTAViewModel : BluetoothViewModel() {
             viewModel.otaStateMLD.value =
                 OTAEnd(
                     device,
-                    ErrorCode.ERR_UNKNOWN,
-                    context.getString(R.string.ota_upgrade_cancel)
+                    OtaEndCode.CANCELLED.code,
+                    EventChannelConstants.MSG_OTA_CANCELLED
                 )
         }
 
