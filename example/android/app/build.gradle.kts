@@ -47,6 +47,12 @@ flutter {
     source = "../.."
 }
 
+repositories {
+    flatDir {
+        dirs("libs")
+    }
+}
+
 dependencies {
     compileOnly(":jl_bt_ota_V1.11.0_11015-release@aar")
     implementation(":jl_file_transfer_V1.0.0-release@aar")
